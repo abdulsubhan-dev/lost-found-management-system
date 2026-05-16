@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Found Item - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Edit Found Item</h1>
+            <p>Update found item report details</p>
+        </div>
+
+        <div class="form-box">
+            <h2>Update Found Item</h2>
+
+            <form method="POST">
+
+                <label>Found By</label>
+                <select name="user_id" required>
+                    {% for user in users %}
+                    <option value="{{ user.user_id }}" {% if user.user_id == item.user_id %}selected{% endif %}>
+                        {{ user.full_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Category</label>
+                <select name="category_id" required>
+                    {% for category in categories %}
+                    <option value="{{ category.category_id }}" {% if category.category_id == item.category_id %}selected{% endif %}>
+                        {{ category.category_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Location</label>
+                <select name="location_id" required>
+                    {% for location in locations %}
+                    <option value="{{ location.location_id }}" {% if location.location_id == item.location_id %}selected{% endif %}>
+                        {{ location.location_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Item Name</label>
+                <input type="text" name="item_name" value="{{ item.item_name }}" required>
+
+                <label>Item Description</label>
+                <textarea name="item_description" rows="4" required>{{ item.item_description }}</textarea>
+
+                <label>Found Date</label>
+                <input type="date" name="found_date" value="{{ item.found_date }}" required>
+
+                <label>Handover Status</label>
+                <select name="handover_status" required>
+                    <option value="Not Submitted" {% if item.handover_status == "Not Submitted" %}selected{% endif %}>Not Submitted</option>
+                    <option value="Submitted to Admin" {% if item.handover_status == "Submitted to Admin" %}selected{% endif %}>Submitted to Admin</option>
+                </select>
+
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Pending" {% if item.status == "Pending" %}selected{% endif %}>Pending</option>
+                    <option value="Approved" {% if item.status == "Approved" %}selected{% endif %}>Approved</option>
+                    <option value="Claimed" {% if item.status == "Claimed" %}selected{% endif %}>Claimed</option>
+                    <option value="Returned" {% if item.status == "Returned" %}selected{% endif %}>Returned</option>
+                    <option value="Rejected" {% if item.status == "Rejected" %}selected{% endif %}>Rejected</option>
+                </select>
+
+                <button type="submit">Update Found Item</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

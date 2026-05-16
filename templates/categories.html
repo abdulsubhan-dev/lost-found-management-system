@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Categories - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Item Categories</h1>
+            <p>Manage item categories used in lost and found reports</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="form-box">
+            <h2>Add New Category</h2>
+
+            <form method="POST">
+                <label>Category Name</label>
+                <input type="text" name="category_name" placeholder="Example: Headphones" required>
+
+                <label>Description</label>
+                <textarea name="description" rows="3" placeholder="Write short category description..."></textarea>
+
+                <button type="submit">Save Category</button>
+            </form>
+        </div>
+
+        <br>
+
+        <div class="table-box">
+            <h2>Categories List</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Created At</th>
+<th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td>{{ category.category_id }}</td>
+                        <td>{{ category.category_name }}</td>
+                        <td>{{ category.description }}</td>
+                        <td>{{ category.created_at }}</td>
+<td>
+    <div class="table-actions">
+        <a class="edit-btn" href="/edit-category/{{ category.category_id }}">Edit</a>
+
+        <a 
+            class="delete-btn" 
+            href="/delete-category/{{ category.category_id }}"
+            onclick="return confirm('Are you sure you want to delete this category?');"
+        >
+            Delete
+        </a>
+    </div>
+</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if categories|length == 0 %}
+            <p class="empty-message">No categories found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

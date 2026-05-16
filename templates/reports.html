@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+    <h1>System Reports</h1>
+    <p>Complete summary of lost items, found items, claims, and returned records</p>
+</div>
+    {% include 'messages.html' %}
+        <div class="cards">
+            <div class="card">
+                <h3>Total Users</h3>
+                <h2>{{ stats.total_users }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Lost Items</h3>
+                <h2>{{ stats.total_lost_items }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Found Items</h3>
+                <h2>{{ stats.total_found_items }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Claims</h3>
+                <h2>{{ stats.pending_claims }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Approved Claims</h3>
+                <h2>{{ stats.approved_claims }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Returned Items</h3>
+                <h2>{{ stats.returned_items }}</h2>
+            </div>
+        </div>
+
+        <div class="table-box">
+            <h2>Lost Items Status Report</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Total Items</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in lost_status_report %}
+                    <tr>
+                        <td><span class="status-badge">{{ row.status }}</span></td>
+                        <td>{{ row.total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+
+        <div class="table-box">
+            <h2>Found Items Status Report</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Total Items</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in found_status_report %}
+                    <tr>
+                        <td><span class="status-badge">{{ row.status }}</span></td>
+                        <td>{{ row.total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>

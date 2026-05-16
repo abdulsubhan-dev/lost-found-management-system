@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Return Records - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Return Records</h1>
+            <p>All items that have been returned to approved claimants</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="table-box">
+            <h2>Returned Items List</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Return ID</th>
+                        <th>Claim ID</th>
+                        <th>Item Name</th>
+                        <th>Returned By Admin</th>
+                        <th>Returned To</th>
+                        <th>Return Date</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.return_id }}</td>
+                        <td>{{ record.claim_id }}</td>
+                        <td>{{ record.item_name }}</td>
+                        <td>{{ record.admin_name }}</td>
+                        <td>{{ record.returned_to }}</td>
+                        <td>{{ record.return_date }}</td>
+                        <td>{{ record.remarks }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if records|length == 0 %}
+            <p class="empty-message">
+                No return records found. First approve a claim and click Mark Returned.
+            </p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

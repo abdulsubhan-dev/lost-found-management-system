@@ -1,0 +1,734 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #101828;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 22px 18px;
+    overflow-y: auto;
+}
+
+.brand-box {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #344054;
+}
+
+.brand-box h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.brand-box p {
+    color: #f2f4f7;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.brand-box span {
+    display: inline-block;
+    background: #175cd3;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: block;
+    color: #d0d5dd;
+    text-decoration: none;
+    padding: 11px 10px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #175cd3;
+    color: white;
+}
+
+.logout-link {
+    background: #d92d20 !important;
+    color: white !important;
+    margin-top: 12px;
+}
+
+.logout-link:hover {
+    background: #b42318 !important;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.topbar {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    color: #101828;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #667085;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #667085;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 34px;
+    color: #175cd3;
+}
+
+.welcome-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.welcome-box h2 {
+    margin-bottom: 10px;
+    color: #101828;
+}
+
+.welcome-box p {
+    color: #667085;
+    line-height: 1.6;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    overflow-x: auto;
+}
+
+.table-box h2 {
+    margin-bottom: 18px;
+    color: #101828;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #101828;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eaecf0;
+    color: #344054;
+    font-size: 14px;
+}
+
+tr:hover {
+    background: #f9fafb;
+}
+
+.status-badge {
+    background: #e0ecff;
+    color: #175cd3;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.empty-message {
+    margin-top: 20px;
+    color: #667085;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    max-width: 700px;
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    color: #101828;
+}
+
+.form-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-box label {
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #344054;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    padding: 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    border-color: #175cd3;
+}
+
+.form-box button {
+    margin-top: 20px;
+    padding: 13px;
+    background: #175cd3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-box button:hover {
+    background: #1849a9;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.add-btn {
+    display: inline-block;
+    margin-bottom: 18px;
+    background: #175cd3;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #1849a9;
+}
+
+.edit-btn {
+    display: inline-block;
+    background: #f79009;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.edit-btn:hover {
+    background: #dc6803;
+}
+
+.delete-btn {
+    display: inline-block;
+    background: #d92d20;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.delete-btn:hover {
+    background: #b42318;
+}
+
+.activate-btn {
+    display: inline-block;
+    background: #12b76a;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.activate-btn:hover {
+    background: #039855;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-cell {
+    min-width: 160px;
+}
+
+.action-buttons,
+.table-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
+.approve-btn,
+.reject-btn {
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.approve-btn {
+    background: #12b76a;
+}
+
+.approve-btn:hover {
+    background: #039855;
+}
+
+.reject-btn {
+    background: #f04438;
+}
+
+.reject-btn:hover {
+    background: #d92d20;
+}
+
+.return-btn {
+    display: inline-block;
+    background: #7f56d9;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.return-btn:hover {
+    background: #6941c6;
+}
+
+.returned-text {
+    display: inline-block;
+    background: #dcfae6;
+    color: #067647;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.small-text {
+    display: inline-block;
+    min-width: 80px;
+    color: #667085;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #101828, #175cd3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 430px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+}
+
+.login-box h1 {
+    color: #101828;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 32px;
+}
+
+.login-box p {
+    color: #667085;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-box label {
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #344054;
+}
+
+.login-box input {
+    padding: 13px;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #175cd3;
+}
+
+.login-box button {
+    margin-top: 22px;
+    padding: 13px;
+    background: #175cd3;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #1849a9;
+}
+
+.error-box {
+    background: #fee4e2;
+    color: #b42318;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.demo-login {
+    margin-top: 20px;
+    background: #f2f4f7;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.demo-login p {
+    font-size: 13px;
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.demo-login hr {
+    border: none;
+    border-top: 1px solid #d0d5dd;
+    margin: 12px 0;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    align-items: center;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #175cd3;
+}
+
+.search-form button {
+    padding: 12px 18px;
+    background: #175cd3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #1849a9;
+}
+
+.clear-btn {
+    padding: 12px 16px;
+    background: #f2f4f7;
+    color: #344054;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.clear-btn:hover {
+    background: #e4e7ec;
+}
+
+/* =========================
+   IMAGES
+========================= */
+
+.item-thumb {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #d0d5dd;
+    background: #f2f4f7;
+    transition: 0.2s ease;
+}
+
+.item-thumb:hover {
+    transform: scale(1.08);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+/* =========================
+   DASHBOARD / REPORTS
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.report-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.print-btn {
+    background: #101828;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-btn:hover {
+    background: #1d2939;
+}
+
+/* =========================
+   FLASH MESSAGES
+========================= */
+
+.message-container {
+    margin-bottom: 18px;
+}
+
+.message-box {
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.message-box.success {
+    background: #dcfae6;
+    color: #067647;
+    border: 1px solid #abefc6;
+}
+
+.message-box.error {
+    background: #fee4e2;
+    color: #b42318;
+    border: 1px solid #fecdca;
+}
+
+.message-box.info {
+    background: #e0ecff;
+    color: #175cd3;
+    border: 1px solid #b2ccff;
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+    .sidebar,
+    .print-btn,
+    .add-btn,
+    .search-form,
+    .table-actions,
+    .action-buttons {
+        display: none !important;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    body {
+        background: white;
+    }
+
+    .topbar,
+    .card,
+    .table-box {
+        box-shadow: none;
+        border: 1px solid #d0d5dd;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-box {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 900px;
+    }
+
+    .report-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .login-box {
+        width: 92%;
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Claims - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Claim Requests</h1>
+            <p>Users claim found items with proof and admin verifies the request</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="table-box">
+            <h2>Claims List</h2>
+
+            <a class="add-btn" href="/add-claim">+ Add Claim Request</a>
+<form class="search-form" method="GET" action="/claims">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search by item, claimant, proof, claim status, or item status..."
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+    <a class="clear-btn" href="/claims">Clear</a>
+</form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Claimant</th>
+                        <th>Claim Description</th>
+                        <th>Proof Details</th>
+                        <th>Claim Status</th>
+                        <th>Item Status</th>
+                        <th>Claim Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for claim in claims %}
+                    <tr>
+                        <td>{{ claim.claim_id }}</td>
+                        <td>{{ claim.item_name }}</td>
+                        <td>{{ claim.claimant_name }}</td>
+                        <td>{{ claim.claim_description }}</td>
+                        <td>{{ claim.proof_details }}</td>
+
+                        <td>
+                            <span class="status-badge">{{ claim.claim_status }}</span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge">{{ claim.found_status }}</span>
+                        </td>
+
+                        <td>{{ claim.claim_date }}</td>
+
+                        <td class="action-cell">
+                            {% if claim.claim_status == "Pending" %}
+                                <div class="action-buttons">
+                                    <a class="approve-btn" href="/update-claim-status/{{ claim.claim_id }}/Approved">Approve</a>
+                                    <a class="reject-btn" href="/update-claim-status/{{ claim.claim_id }}/Rejected">Reject</a>
+                                </div>
+
+                            {% elif claim.claim_status == "Approved" and claim.found_status != "Returned" %}
+                                <a class="return-btn" href="/mark-returned/{{ claim.claim_id }}">Mark Returned</a>
+
+                            {% elif claim.found_status == "Returned" %}
+                                <span class="returned-text">Returned</span>
+
+                            {% else %}
+                                <span class="small-text">No Action</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if claims|length == 0 %}
+            <p class="empty-message">No claim requests found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

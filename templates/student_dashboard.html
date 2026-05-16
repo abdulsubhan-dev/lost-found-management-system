@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Student Dashboard</h1>
+            <p>Welcome, {{ session.full_name }}. You are logged in as {{ session.role_name }}.</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>My Lost Reports</h3>
+                <h2>{{ stats.my_lost_items }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>My Found Reports</h3>
+                <h2>{{ stats.my_found_items }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>My Claims</h3>
+                <h2>{{ stats.my_claims }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Available Found Items</h3>
+                <h2>{{ stats.available_found_items }}</h2>
+            </div>
+        </div>
+
+        <div class="welcome-box">
+            <h2>What can you do?</h2>
+            <p>
+                You can report a lost item, report a found item, view found items,
+                and submit a claim request if an item belongs to you.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

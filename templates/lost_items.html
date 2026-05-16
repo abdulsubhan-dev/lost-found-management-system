@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lost Items - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Lost Items</h1>
+            <p>All reported lost items from campus users</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="table-box">
+            <h2>Lost Items List</h2>
+            <a class="add-btn" href="/add-lost-item">+ Add Lost Item</a>
+<form class="search-form" method="GET" action="/lost-items">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search by item, category, location, user, or status..."
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+    <a class="clear-btn" href="/lost-items">Clear</a>
+</form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+<th>Image</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Reported By</th>
+                        <th>Lost Date</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.lost_item_id }}</td>
+<td>
+    {% if item.image_path %}
+        <a href="{{ url_for('static', filename=item.image_path) }}" target="_blank">
+            <img class="item-thumb" src="{{ url_for('static', filename=item.image_path) }}" alt="Item Image">
+        </a>
+    {% else %}
+        <span class="small-text">No Image</span>
+    {% endif %}
+</td>
+                        <td>{{ item.item_name }}</td>
+                        <td>{{ item.category_name }}</td>
+                        <td>{{ item.location_name }}</td>
+                        <td>{{ item.reported_by }}</td>
+                        <td>{{ item.lost_date }}</td>
+                        <td>
+                            <span class="status-badge">{{ item.status }}</span>
+                        </td>
+                        <td>{{ item.item_description }}</td>
+                        <td>
+    <div class="table-actions">
+        <a class="edit-btn" href="/edit-lost-item/{{ item.lost_item_id }}">Edit</a>
+
+        <a 
+            class="delete-btn" 
+            href="/delete-lost-item/{{ item.lost_item_id }}"
+            onclick="return confirm('Are you sure you want to delete this lost item?');"
+        >
+            Delete
+        </a>
+    </div>
+</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if items|length == 0 %}
+            <p class="empty-message">No lost items found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Notifications</h1>
+            <p>System alerts generated for users after claim approval, rejection, or item return</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="table-box">
+            <h2>Notifications List</h2>
+<a class="add-btn" href="/mark-all-notifications-read">Mark All as Read</a>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Title</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+<th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for notification in notifications %}
+                    <tr>
+                        <td>{{ notification.notification_id }}</td>
+                        <td>{{ notification.full_name }}</td>
+                        <td>{{ notification.title }}</td>
+                        <td>{{ notification.message }}</td>
+                        <td>
+                            {% if notification.is_read %}
+                                <span class="status-badge">Read</span>
+                            {% else %}
+                                <span class="status-badge">Unread</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ notification.created_at }}</td>
+<td>
+    {% if not notification.is_read %}
+        <a class="edit-btn" href="/mark-notification-read/{{ notification.notification_id }}">Mark Read</a>
+    {% else %}
+        <span class="small-text">Already Read</span>
+    {% endif %}
+</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if notifications|length == 0 %}
+            <p class="empty-message">No notifications found yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

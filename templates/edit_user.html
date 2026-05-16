@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Edit User</h1>
+            <p>Update user account details</p>
+        </div>
+
+        <div class="form-box">
+            <h2>Update User</h2>
+
+            <form method="POST">
+
+                <label>Role</label>
+                <select name="role_id" required>
+                    {% for role in roles %}
+                    <option value="{{ role.role_id }}" {% if role.role_id == user.role_id %}selected{% endif %}>
+                        {{ role.role_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Full Name</label>
+                <input type="text" name="full_name" value="{{ user.full_name }}" required>
+
+                <label>Email</label>
+                <input type="email" name="email" value="{{ user.email }}" required>
+
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ user.phone }}">
+
+                <label>Registration / Staff No</label>
+                <input type="text" name="registration_no" value="{{ user.registration_no }}">
+
+                <label>Department</label>
+                <input type="text" name="department" value="{{ user.department }}">
+
+                <label>Password</label>
+                <input type="text" name="password" value="{{ user.password }}" required>
+
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Active" {% if user.status == "Active" %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if user.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                </select>
+
+                <button type="submit">Update User</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

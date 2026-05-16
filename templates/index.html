@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Lost and Found Management System</h1>
+            <p>University/Campus item reporting and recovery portal</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="cards">
+            <div class="card">
+                <h3>Total Users</h3>
+                <h2>{{ stats.total_users }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Lost Items</h3>
+                <h2>{{ stats.total_lost_items }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Found Items</h3>
+                <h2>{{ stats.total_found_items }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Claims</h3>
+                <h2>{{ stats.total_claims }}</h2>
+            </div>
+
+            <div class="card">
+    <h3>Unread Notifications</h3>
+    <h2>{{ stats.unread_notifications }}</h2>
+</div>
+
+        </div>
+
+        <div class="welcome-box">
+            <h2>Welcome to Admin Dashboard</h2>
+            <p>
+                This dashboard will help admin manage lost items, found items,
+                user claims, return records, and reports.
+            </p>
+        </div>
+        <br>
+
+<div class="dashboard-grid">
+
+    <div class="table-box">
+        <h2>Recent Lost Items</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Item</th>
+                    <th>Reported By</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in recent_lost %}
+                <tr>
+                    <td>
+                        {% if item.image_path %}
+                            <a href="{{ url_for('static', filename=item.image_path) }}" target="_blank">
+                                <img class="item-thumb" src="{{ url_for('static', filename=item.image_path) }}">
+                            </a>
+                        {% else %}
+                            <span class="small-text">No Image</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.reported_by }}</td>
+                    <td>{{ item.location_name }}</td>
+                    <td>{{ item.lost_date }}</td>
+                    <td><span class="status-badge">{{ item.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if recent_lost|length == 0 %}
+        <p class="empty-message">No recent lost items found.</p>
+        {% endif %}
+    </div>
+
+    <div class="table-box">
+        <h2>Recent Found Items</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Item</th>
+                    <th>Found By</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in recent_found %}
+                <tr>
+                    <td>
+                        {% if item.image_path %}
+                            <a href="{{ url_for('static', filename=item.image_path) }}" target="_blank">
+                                <img class="item-thumb" src="{{ url_for('static', filename=item.image_path) }}">
+                            </a>
+                        {% else %}
+                            <span class="small-text">No Image</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.found_by }}</td>
+                    <td>{{ item.location_name }}</td>
+                    <td>{{ item.found_date }}</td>
+                    <td><span class="status-badge">{{ item.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if recent_found|length == 0 %}
+        <p class="empty-message">No recent found items found.</p>
+        {% endif %}
+    </div>
+
+</div>
+    </div>
+
+</body>
+</html>

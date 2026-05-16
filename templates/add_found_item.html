@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Found Item - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Add Found Item</h1>
+            <p>Submit a new found item report into the system</p>
+        </div>
+
+        <div class="form-box">
+            <h2>Found Item Details</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <label>Found By</label>
+                <select name="user_id" required>
+                    <option value="">Select User</option>
+                    {% for user in users %}
+                    <option value="{{ user.user_id }}">{{ user.full_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Category</label>
+                <select name="category_id" required>
+                    <option value="">Select Category</option>
+                    {% for category in categories %}
+                    <option value="{{ category.category_id }}">{{ category.category_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Location</label>
+                <select name="location_id" required>
+                    <option value="">Select Location</option>
+                    {% for location in locations %}
+                    <option value="{{ location.location_id }}">{{ location.location_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Item Name</label>
+                <input type="text" name="item_name" placeholder="Example: Student ID Card" required>
+
+                <label>Item Description</label>
+                <textarea name="item_description" rows="4" placeholder="Write item color, brand, marks, or details..." required></textarea>
+
+                <label>Item Image</label>
+                <input type="file" name="item_image" accept="image/*">
+
+                <label>Found Date</label>
+                <input type="date" name="found_date" required>
+
+                <label>Handover Status</label>
+                <select name="handover_status" required>
+                    <option value="Not Submitted">Not Submitted</option>
+                    <option value="Submitted to Admin">Submitted to Admin</option>
+                </select>
+
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Claimed">Claimed</option>
+                    <option value="Returned">Returned</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <button type="submit">Save Found Item</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

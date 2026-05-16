@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Location - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Edit Location</h1>
+            <p>Update campus location details</p>
+        </div>
+
+        <div class="form-box">
+            <h2>Update Location</h2>
+
+            <form method="POST">
+                <label>Location Name</label>
+                <input type="text" name="location_name" value="{{ location.location_name }}" required>
+
+                <label>Description</label>
+                <textarea name="description" rows="3">{{ location.description }}</textarea>
+
+                <button type="submit">Update Location</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

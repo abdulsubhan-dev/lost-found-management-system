@@ -1,0 +1,46 @@
+<div class="sidebar">
+    <div class="brand-box">
+        <h2>Lost & Found</h2>
+        <p>{{ session.full_name }}</p>
+        <span>{{ session.role_name }}</span>
+    </div>
+
+    {% if session.role_name == "Admin" %}
+
+        <a class="{% if request.path == '/' %}active{% endif %}" href="/">Dashboard</a>
+
+        <a class="{% if request.path.startswith('/lost-items') or request.path.startswith('/edit-lost-item') %}active{% endif %}" href="/lost-items">Lost Items</a>
+        <a class="{% if request.path.startswith('/add-lost-item') %}active{% endif %}" href="/add-lost-item">Add Lost Item</a>
+
+        <a class="{% if request.path.startswith('/found-items') or request.path.startswith('/edit-found-item') %}active{% endif %}" href="/found-items">Found Items</a>
+        <a class="{% if request.path.startswith('/add-found-item') %}active{% endif %}" href="/add-found-item">Add Found Item</a>
+
+        <a class="{% if request.path.startswith('/claims') %}active{% endif %}" href="/claims">Claims</a>
+        <a class="{% if request.path.startswith('/add-claim') %}active{% endif %}" href="/add-claim">Add Claim</a>
+
+        <a class="{% if request.path.startswith('/return-records') %}active{% endif %}" href="/return-records">Return Records</a>
+        <a class="{% if request.path.startswith('/reports') %}active{% endif %}" href="/reports">Reports</a>
+        <a class="{% if request.path.startswith('/notifications') %}active{% endif %}" href="/notifications">Notifications</a>
+
+        <a class="{% if request.path.startswith('/categories') or request.path.startswith('/edit-category') %}active{% endif %}" href="/categories">Categories</a>
+        <a class="{% if request.path.startswith('/locations') or request.path.startswith('/edit-location') %}active{% endif %}" href="/locations">Locations</a>
+
+        <a class="{% if request.path.startswith('/users') or request.path.startswith('/edit-user') %}active{% endif %}" href="/users">Users</a>
+        <a class="{% if request.path.startswith('/add-user') %}active{% endif %}" href="/add-user">Add User</a>
+
+    {% else %}
+
+        <a class="{% if request.path.startswith('/student-dashboard') %}active{% endif %}" href="/student-dashboard">My Dashboard</a>
+
+        <a class="{% if request.path.startswith('/lost-items') %}active{% endif %}" href="/lost-items">View Lost Items</a>
+        <a class="{% if request.path.startswith('/add-lost-item') %}active{% endif %}" href="/add-lost-item">Report Lost Item</a>
+
+        <a class="{% if request.path.startswith('/found-items') %}active{% endif %}" href="/found-items">View Found Items</a>
+        <a class="{% if request.path.startswith('/add-found-item') %}active{% endif %}" href="/add-found-item">Report Found Item</a>
+
+        <a class="{% if request.path.startswith('/add-claim') %}active{% endif %}" href="/add-claim">Claim Found Item</a>
+
+    {% endif %}
+
+    <a class="logout-link" href="/logout">Logout</a>
+</div>

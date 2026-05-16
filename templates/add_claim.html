@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Claim - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Add Claim Request</h1>
+            <p>Submit a claim request for a found item with proof details</p>
+        </div>
+
+        <div class="form-box">
+            <h2>Claim Details</h2>
+
+            <form method="POST">
+
+                <label>Found Item</label>
+                <select name="found_item_id" required>
+                    <option value="">Select Found Item</option>
+                    {% for item in found_items %}
+                    <option value="{{ item.found_item_id }}">
+                        {{ item.item_name }} - {{ item.status }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Claimant User</label>
+                <select name="claimant_user_id" required>
+                    <option value="">Select Claimant</option>
+                    {% for user in users %}
+                    <option value="{{ user.user_id }}">
+                        {{ user.full_name }} - {{ user.registration_no }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Claim Description</label>
+                <textarea name="claim_description" rows="4" placeholder="Explain why this item belongs to you..." required></textarea>
+
+                <label>Proof Details</label>
+                <textarea name="proof_details" rows="4" placeholder="Enter proof: registration number, item marks, color, hidden detail, etc."></textarea>
+
+                <label>Claim Status</label>
+                <select name="claim_status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+                <button type="submit">Save Claim Request</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

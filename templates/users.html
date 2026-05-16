@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Users</h1>
+            <p>All registered admins, students, and staff members</p>
+        </div>
+        {% include 'messages.html' %}
+        <div class="table-box">
+            <h2>Users List</h2>
+<a class="add-btn" href="/add-user">+ Add User</a>
+<form class="search-form" method="GET" action="/users">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search by name, email, role, registration no, department, or status..."
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+    <a class="clear-btn" href="/users">Clear</a>
+</form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Role</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Reg/Staff No</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+<th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.user_id }}</td>
+                        <td>{{ user.role_name }}</td>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>{{ user.registration_no }}</td>
+                        <td>{{ user.department }}</td>
+                        <td>
+                            <span class="status-badge">{{ user.status }}</span>
+                        </td>
+                        <td>{{ user.created_at }}</td>
+<td>
+    <div class="table-actions">
+        <a class="edit-btn" href="/edit-user/{{ user.user_id }}">Edit</a>
+
+        {% if user.status == "Active" %}
+            <a 
+                class="delete-btn" 
+                href="/deactivate-user/{{ user.user_id }}"
+                onclick="return confirm('Are you sure you want to deactivate this user?');"
+            >
+                Deactivate
+            </a>
+        {% else %}
+            <a 
+                class="activate-btn" 
+                href="/activate-user/{{ user.user_id }}"
+                onclick="return confirm('Are you sure you want to activate this user?');"
+            >
+                Activate
+            </a>
+        {% endif %}
+    </div>
+</td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if users|length == 0 %}
+            <p class="empty-message">No users found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

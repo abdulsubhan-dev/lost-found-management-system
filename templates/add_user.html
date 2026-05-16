@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add User - Lost and Found Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Add User</h1>
+            <p>Create a new admin, student, or staff account</p>
+        </div>
+
+        <div class="form-box">
+            <h2>User Details</h2>
+
+            <form method="POST">
+
+                <label>Role</label>
+                <select name="role_id" required>
+                    <option value="">Select Role</option>
+                    {% for role in roles %}
+                    <option value="{{ role.role_id }}">{{ role.role_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="Enter full name" required>
+
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter email address" required>
+
+                <label>Phone</label>
+                <input type="text" name="phone" placeholder="Enter phone number">
+
+                <label>Registration / Staff No</label>
+                <input type="text" name="registration_no" placeholder="Example: BSIT-003 or STAFF002">
+
+                <label>Department</label>
+                <input type="text" name="department" placeholder="Example: Information Technology">
+
+                <label>Password</label>
+                <input type="text" name="password" placeholder="Enter password" required>
+
+                <label>Status</label>
+                <select name="status" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <button type="submit">Save User</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
